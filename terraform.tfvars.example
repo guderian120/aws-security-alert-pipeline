@@ -1,0 +1,17 @@
+aws_region   = "eu-north-1"
+project_name = "aws-security-alert-pipeline"
+
+# Paste your Slack incoming webhook URL here, or leave empty and create the
+# SSM SecureString parameter yourself at slack_webhook_param_name.
+slack_webhook_url = ""
+slack_channel     = "#security-alerts"
+
+
+# Monthly cost budget (AWS Budgets). Email subscription needs confirmation.
+# monthly_budget_usd = 10
+# budget_alert_email  = "you@example.com"
+
+# Optional overrides
+# log_retention_days = 30
+# s3_expiration_days = 365
+# alert_on_root_login = true
