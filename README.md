@@ -17,9 +17,6 @@ This project builds two independent paths from the same source of truth:
   saved queries and a CloudWatch dashboard for triage, plus a versioned S3 bucket for
   long-term retention.
 
-It is deliberately built without GuardDuty: the goal is to show how far you can get with
-CloudTrail, EventBridge, SQS and Lambda — the primitives every AWS account already has.
-
 ## Architecture
 
 ```
@@ -202,8 +199,6 @@ The KMS key enters a 7-day deletion window. The S3 bucket is force-destroyed.
 
 ## Design notes and limitations
 
-- **Why not GuardDuty?** GuardDuty is unavailable in the target account (SCP-managed deny).
-  CloudTrail-driven detection is more portable and teaches the underlying mechanics.
 - **Root sign-in detection** relies on CloudTrail console sign-in events, which are
   delivered with `detail-type` `AWS Console Sign In via CloudTrail`.
 - Alert de-duplication, enrichment and severity tuning are intentionally left out of the
