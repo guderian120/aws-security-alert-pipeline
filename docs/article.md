@@ -57,6 +57,10 @@ credentials for the target account and region.
 terraform init
 cp terraform.tfvars.example terraform.tfvars
 # set slack_webhook_url and budget_alert_email
+
+# If using new aws login v2++
+eval "$(aws configure export-credentials --profile <name> --format env)"
+
 terraform plan
 terraform apply
 ```
@@ -96,6 +100,8 @@ message, the alerts queue drained, and the alerts DLQ stayed at zero messages.
 The same events are queryable with CloudWatch Logs Insights. Query the trail log group
 over the last three days:
 
+
+### From log group `/aws/cloudtrail/aws-security-alert-pipeline`
 ```
 filter eventName = "CreateSecurityGroup" or eventName = "DeleteSecurityGroup"
 | stats count() as events by eventName
