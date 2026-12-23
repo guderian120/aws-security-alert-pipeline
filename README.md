@@ -207,3 +207,4 @@ The KMS key enters a 7-day deletion window. The S3 bucket is force-destroyed.
 ## License
 
 MIT — see [LICENSE](LICENSE).
+# aws-security-alert-pipeline
